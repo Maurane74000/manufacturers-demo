@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Marques</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-title">Marques</h1>
+      <p class="page-subtitle">Retrouvez toutes nos marques, filtrables par type de produits.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Filtres -->
+    <section class="filters">
+      <button class="filter-btn" data-filter="eliquide">E-liquides</button>
+      <button class="filter-btn" data-filter="diy">DIY</button>
+      <button class="filter-btn" data-filter="hardware">Hardware</button>
+    </section>
+
+    <!-- Liste des marques -->
+    <section id="manufacturers-list" class="manufacturers-grid"></section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>Maquette à intégrer dans Prestashop.</p>
+    </div>
+  </footer>
+
+  <script>
+    const listContainer = document.getElementById('manufacturers-list');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    let manufacturersData = [];
+
+    /* ---------- FILTRES TOGGLE ---------- */
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+
+        if (btn.classList.contains('active')) {
+          btn.classList.remove('active');
+          renderManufacturers('all');
+          return;
+        }
+
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        renderManufacturers(filter);
+      });
+    });
+
+    /* ---------- RENDU DES CARTES ---------- */
+    function renderManufacturers(filter = 'all') {
+      listContainer.innerHTML = '';
+
+      const filtered = manufacturersData.filter(m => {
+        if (filter === 'all') return true;
+        return m.type === filter;
+      });
+
+      if (!filtered.length) {
+        listContainer.innerHTML = '<p>Aucune marque trouvée pour ce filtre.</p>';
+        return;
+      }
+
+      filtered.forEach(manufacturer => {
+        const card = document.createElement('article');
+        card.className = 'manufacturer-card';
+
+        const rangesHTML = `
+          <div class="ranges-wrapper">
+            ${manufacturer.ranges
+              .map(range => `<a href="${range.url}" class="range-pill">${range.name}</a>`)
+              .join('')}
+          </div>
+        `;
+
+        card.innerHTML = `
+          <a href="${manufacturer.url}" class="manufacturer-link">
+            <div class="manufacturer-logo-wrapper">
+              <img src="${manufacturer.logo}" alt="${manufacturer.name}" class="manufacturer-logo" />
+            </div>
+            <h2 class="manufacturer-name">${manufacturer.name}</h2>
+          </a>
+
+          ${rangesHTML}
+        `;
+
+        listContainer.appendChild(card);
+      });
+    }
+
+    /* ---------- CHARGEMENT JSON ---------- */
+    fetch('manufacturers.json')
+      .then(response => response.json())
+      .then(data => {
+        manufacturersData = data;
+        renderManufacturers('all');
+      })
+      .catch(() => {
+        listContainer.innerHTML = '<p>Impossible de charger les marques.</p>';
+      });
+  </script>
+
+</body>
+</html>

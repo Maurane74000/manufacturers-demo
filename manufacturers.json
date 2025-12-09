@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Alfaliquid",
+    "logo": "https://dummyimage.com/400x400/000000/d9112c.png&text=Alfaliquid",
+    "type": "eliquide",
+    "url": "/fr/23-alfaliquid",
+    "ranges": [
+      { "name": "Alfa", "url": "/fr/123-gamme-fruits" },
+      { "name": "Granita", "url": "/fr/124-gamme-classic" }
+    ]
+  },
+
+  {
+    "name": "Eliquid France",
+    "logo": "https://dummyimage.com/400x400/000000/d9112c.png&text=Eliquid+France",
+    "type": "eliquide",
+    "url": "/fr/23-alfaliquid",
+    "ranges": [
+      { "name": "Cop Juice", "url": "/fr/123-gamme-fruits" },
+      { "name": "Creative Suite", "url": "/fr/124-gamme-classic" },
+      { "name": "Originals", "url": "/fr/124-gamme-classic" },
+      { "name": "Premium", "url": "/fr/124-gamme-classic" },
+      { "name": "Esalt", "url": "/fr/124-gamme-classic" },
+      { "name": "Fruizee", "url": "/fr/124-gamme-classic" },
+      { "name": "Havanero", "url": "/fr/124-gamme-classic" },
+      { "name": "Lemon'Time", "url": "/fr/124-gamme-classic" },
+      { "name": "Mintaia", "url": "/fr/124-gamme-classic" },
+      { "name": "Green Vapes", "url": "/fr/124-gamme-classic" },
+      { "name": "Green Fresh", "url": "/fr/124-gamme-classic" }
+    ]
+  },
+
+  {
+    "name": "Curieux",
+    "logo": "https://dummyimage.com/400x400/000000/d9112c.png&text=Curieux",
+    "type": "eliquide",
+    "url": "/fr/42-curieux",
+    "ranges": [
+      { "name": "Essentiels", "url": "/fr/88-essentiels" },
+      { "name": "Naturals", "url": "/fr/89-naturals" },
+      { "name": "Oldies", "url": "/fr/89-naturals" },
+      { "name": "1900", "url": "/fr/89-naturals" },
+      { "name": "Aerovape", "url": "/fr/89-naturals" },
+      { "name": "Tea", "url": "/fr/89-naturals" }
+    ]
+  },
+  {
+    "name": "Aisu",
+    "logo": "https://dummyimage.com/400x400/000000/d9112c.png&text=Aisu",
+    "type": "diy",
+    "url": "/fr/99-diy-maker",
+    "ranges": [
+      { "name": "Exemple", "url": "/fr/200-concentres" }
+    ]
+  },
+  {
+    "name": "Vaporesso",
+    "logo": "https://dummyimage.com/400x400/000000/d9112c.png&text=Vaporesso",
+    "type": "hardware",
+    "url": "/fr/77-vape-hardware",
+    "ranges": [
+      { "name": "Exemple", "url": "/fr/300-kits" }
+    ]
+  }
+]
